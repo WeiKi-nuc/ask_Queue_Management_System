@@ -10,7 +10,7 @@ from datetime import datetime
 BASE_URL = "http://localhost:8000/api/v1"
 
 
-async def test_create_task(session: aiohttp.ClientSession, task_type: str, payload: dict, priority: str = "normal"):
+async def test_create_task(session: aiohttp.ClientSession, task_type: str, payload: dict, priority: int = 2):
     """测试创建任务"""
     url = f"{BASE_URL}/tasks"
     data = {
@@ -119,7 +119,7 @@ async def main():
             session,
             "email",
             {"to": "user@example.com", "subject": "Test Email", "body": "Hello!"},
-            "high"
+            3  # HIGH
         )
         print()
 
@@ -130,7 +130,7 @@ async def main():
             session,
             "data_processing",
             {"data": [1, 2, 3, 4, 5], "operation": "sum"},
-            "normal"
+            2  # NORMAL
         )
         print()
 
@@ -141,7 +141,7 @@ async def main():
             session,
             "notification",
             {"user_id": "123", "message": "Hello!", "channel": "push"},
-            "critical"
+            4  # CRITICAL
         )
         print()
 
